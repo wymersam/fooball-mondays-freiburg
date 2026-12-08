@@ -1,7 +1,7 @@
 /* Language Selector Styles */
 .language-selector-wrapper {
   max-width: 32rem;
-  margin: 0 auto 1.2rem;
+  margin: auto;
   display: flex;
   justify-content: center;
 }
@@ -60,7 +60,6 @@
 
 @media (min-width: 768px) {
   .language-selector-wrapper {
-    margin-bottom: 2rem;
     margin-top: 1rem;
   }
 

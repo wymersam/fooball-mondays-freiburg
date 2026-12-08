@@ -44,7 +44,7 @@
 .player-info {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1.75rem;
   flex: 1;
 }
 
@@ -168,4 +168,11 @@
 /* Reserve list position badge */
 .reserve-list .player-position {
   background: var(--color-accent);
+}
+
+@media (max-width: 480px) {
+  .bib-washer-button,
+  .ball-bringer-button {
+    max-width: 90%;
+  }
 }

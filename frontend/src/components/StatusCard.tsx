@@ -78,7 +78,7 @@ function StatusCard({ status, language }: StatusCardProps) {
         <h2>
           {t.nextGame}: {formattedDate}
         </h2>
-        <WeatherWidget />
+        {/* <WeatherWidget /> */}
         {/* <p className="reset-countdown">Resets in: {countdownStr}</p> */}
       </div>
 

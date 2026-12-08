@@ -25,7 +25,7 @@ This app supports 6 languages:
 
 - **Frontend**: React 19 with TypeScript, Vite
 - **Backend**: Go 1.24 with Gin framework
-- **Data**: SQLite database (persistent)
+- **Data**: PostgreSQL database
 - **Styling**: CSS with RTL support
 
 ## Setup
@@ -42,9 +42,25 @@ This app supports 6 languages:
    go mod download
    ```
 
-2. **Start the Backend**:
+2. **Start a Local PostgreSQL Database** (requires Docker):
 
    ```bash
+   docker run -d --name football-mondays-db \
+     -e POSTGRES_USER=football \
+     -e POSTGRES_PASSWORD=football \
+     -e POSTGRES_DB=football_mondays \
+     -p 5432:5432 \
+     postgres:16-alpine
+   ```
+
+   Restart it later with `docker start football-mondays-db`.
+
+3. **Start the Backend**:
+
+   The backend reads `DATABASE_URL` from `backend/.env`. Set it to the local database, or export it in your shell (an exported variable takes precedence over `.env`):
+
+   ```bash
+   export DATABASE_URL="postgresql://football:football@localhost:5432/football_mondays?sslmode=disable"
    cd backend
    go run main.go
    ```
@@ -56,7 +72,7 @@ This app supports 6 languages:
    npm run dev
    ```
 
-3. **Access the App**:
+4. **Access the App**:
    Open your browser to `http://localhost:3000`
 
 ## API Endpoints

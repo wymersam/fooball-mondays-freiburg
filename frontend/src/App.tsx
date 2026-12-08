@@ -3,6 +3,7 @@ import AuthForm from "./components/AuthForm";
 import MainApp from "./components/MainApp";
 import LanguageSelector from "./components/LanguageSelector";
 import ErrorMessage from "./components/ErrorMessage";
+import ChristmasTheme from "./components/ChristmasTheme";
 import { User } from "./types";
 import { apiService } from "./services/apiService";
 import { LanguageProvider } from "./context/LanguageContext";
@@ -81,18 +82,28 @@ function App() {
         {!currentUser ? (
           <AuthForm onLogin={handleLogin} />
         ) : (
-          <MainApp
-            currentUser={currentUser}
-            onError={showError}
-            onSessionExpired={handleSessionExpired}
-          />
+          <>
+            <ChristmasTheme />
+            <MainApp
+              currentUser={currentUser}
+              onError={showError}
+              onSessionExpired={handleSessionExpired}
+            />
+          </>
         )}
       </div>
       <p className="created-by-footer">
         <Footer />
       </p>
       <p className="crest-credit">
-        Club logos: <a href="https://football-logos.cc/" target="_blank" rel="noopener noreferrer">football-logos.cc</a>
+        Club logos:{" "}
+        <a
+          href="https://football-logos.cc/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          football-logos.cc
+        </a>
       </p>
     </LanguageProvider>
   );
