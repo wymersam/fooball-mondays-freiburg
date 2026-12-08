@@ -83,6 +83,7 @@ const leagues: Record<string, string[]> = {
     "Mazatlán",
     "FC Juárez",
     "San Luis",
+    "Atlético Morelia",
   ],
   "Serie A": [
     "Atalanta",
@@ -219,7 +220,10 @@ for (const [league, names] of Object.entries(leagues)) {
 }
 
 function getWeekSeed() {
-  return Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000));
+  const MONDAY_OFFSET_MS = 4 * 24 * 60 * 60 * 1000;
+  return Math.floor(
+    (Date.now() - MONDAY_OFFSET_MS) / (7 * 24 * 60 * 60 * 1000),
+  );
 }
 
 function hashString(input: string) {
